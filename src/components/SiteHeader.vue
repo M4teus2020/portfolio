@@ -92,7 +92,7 @@ watch(
   () => closeMenu(),
 )
 
-const roles = ['Laravel', 'Vue', 'full-stack']
+const roles = ['AI Engineer', 'MCP', 'Laravel']
 
 onMounted(() => {
   publishHeight()

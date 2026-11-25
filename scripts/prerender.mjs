@@ -19,7 +19,7 @@ const pages = {
   sobre: {
     title: 'Sobre · Mateus Felini',
     description:
-      'Do balcão de uma loja de informática a sistemas para o setor financeiro: a trajetória de Mateus Felini, desenvolvedor full-stack (Laravel e Vue).',
+      'Do balcão de uma loja de informática a agentes de IA em produção: a trajetória de Mateus Felini, AI Engineer.',
     path: '/sobre',
     image: '/og.png?v=2',
   },

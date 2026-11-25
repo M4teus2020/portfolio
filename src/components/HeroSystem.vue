@@ -113,7 +113,7 @@ const chips = [
       <circle class="wave w1" r="46" />
       <circle class="wave w2" r="46" />
       <circle class="core" r="46" />
-      <text class="big" y="2" text-anchor="middle">150k+</text>
+      <text class="big" y="2" text-anchor="middle">200k+</text>
       <text class="small" y="20" text-anchor="middle">registros/dia</text>
     </g>
 

@@ -26,9 +26,9 @@ const pt = {
     copied: 'E-mail copiado',
   },
   home: {
-    kicker: 'Desenvolvedor full-stack, Laravel e Vue',
-    title: 'Construo sistemas web que empresas usam o dia inteiro.',
-    lede: 'Três anos em produção no setor financeiro: cobrança, atendimento, auditoria. Do banco de dados à tela, com código que o próximo dev consegue ler.',
+    kicker: 'AI Engineer · agentes, MCP e Laravel',
+    title: 'Coloco agentes de IA para trabalhar em produção.',
+    lede: 'Construí sozinho um sistema multiagente com um servidor MCP por domínio, um modelo que revisa cada mensagem e confirmação humana antes de ação sensível. No trabalho, cuido do backend de uma plataforma financeira.',
     facts: ['Português nativo, inglês avançado'],
     labels: {
       stack: 'stack',
@@ -41,9 +41,9 @@ const pt = {
     ctaTalk: 'Falar comigo',
     ctaTimeline: 'Ver trajetória',
     proof: [
+      { big: '1.100+', small: 'mensagens com mais de 200 contatos no meu sistema multiagente, com vendas fechadas' },
+      { big: '200 mil+', small: 'registros por dia na plataforma financeira em que trabalho hoje' },
       { big: '3+ anos', small: 'em produção, desde abril de 2023' },
-      { big: '150 mil+', small: 'registros por dia na plataforma em que trabalho hoje' },
-      { big: '4 integrações', small: 'WhatsApp, telefonia, e-mail e boleto em produção' },
     ],
     projects: {
       title: 'Projetos',
@@ -63,7 +63,7 @@ const pt = {
         },
         {
           k: 'Relatório que parou de travar.',
-          d: 'Reescrevi consultas pesadas com CTE e eliminei N+1 com eager loading numa plataforma com mais de 150 mil registros por dia.',
+          d: 'Reescrevi consultas pesadas com CTE e eliminei N+1 com eager loading numa plataforma com mais de 200 mil registros por dia.',
         },
         {
           k: 'Falha crítica fechada antes de virar problema.',
@@ -92,7 +92,7 @@ const pt = {
         },
       ],
       close:
-        'IA não toma decisão de engenharia por mim. Ela tira a parte repetitiva do caminho e sobra tempo pro que importa.',
+        'Uso Claude Code desde 2025 com agentes, skills e MCP, do planejamento à revisão. A arquitetura, a segurança e o que vai para produção são decisões minhas.',
     },
     timeline: {
       title: 'Trajetória.',
@@ -100,7 +100,7 @@ const pt = {
         {
           years: '2024 até hoje',
           company: 'Soluct Soluções em Sistemas',
-          text: 'Full-stack (Laravel e Vue) numa plataforma multi-cliente de operações financeiras: integrações, dashboards e fluxos que as equipes usam o dia todo.',
+          text: 'Backend em PHP, Laravel e PostgreSQL numa plataforma financeira multi-tenant: filas, integrações e workflows visuais baseados em nodes. No frontend, Vue e TypeScript.',
         },
         {
           years: '2023 a 2024',
@@ -123,7 +123,7 @@ const pt = {
   about: {
     title: 'Comecei consertando computador e instalando internet.',
     intro:
-      'Sou o Mateus. Trabalho com desenvolvimento web desde 2023, sempre em sistemas que mexem com dinheiro de alguém: cobrança, atendimento, auditoria. Gosto desse tipo de software justamente porque erro ali tem custo, e isso obriga a fazer direito.',
+      'Sou o Mateus, engenheiro de software. Coloco agentes de IA para trabalhar em produção, em cima de uma base sólida de backend. Desde 2023 trabalho em sistemas que mexem com dinheiro de alguém: cobrança, atendimento, auditoria. Erro ali tem custo, e isso obriga a fazer direito.',
     chapters: [
       {
         mark: 'Antes',
@@ -138,12 +138,12 @@ const pt = {
       {
         mark: '2024',
         title: 'Soluct',
-        text: 'Fui para a Soluct por escolha: queria uma stack moderna. Na Soluct trabalho com Laravel, Vue e TypeScript numa plataforma multi-cliente de operações financeiras, com integrações (WhatsApp, telefonia, e-mail, boletos), filas, relatórios e otimização de performance.',
+        text: 'Fui para a Soluct por escolha: queria uma stack moderna. Sou responsável por backend numa plataforma financeira multi-tenant que processa mais de 200 mil registros por dia: Laravel e PostgreSQL, filas e mensageria, integrações com WhatsApp, telefonia, boletos e Microsoft Graph, e um motor de workflows visuais baseado em nodes.',
       },
       {
         mark: 'Hoje',
-        title: 'IA no método',
-        text: 'Uso IA como parte do método: Claude Code, agentes e testes automatizados no mesmo fluxo. Fora do trabalho, montei com essa abordagem um processo para criar sites para restaurantes e lojas.',
+        title: 'Agentes em produção',
+        text: 'Construí sozinho um sistema multiagente que opera um negócio de ponta a ponta. Ele encontra empresas, abre a conversa pelo WhatsApp, entende o que o cliente precisa, gera e publica um site de demonstração sob medida e conduz a negociação até o fechamento. São agentes com papéis separados, um servidor MCP por domínio, um modelo que revisa cada mensagem antes do envio e confirmação humana antes de qualquer ação sensível. Já passou de 1.100 mensagens com mais de 200 contatos, com vendas fechadas, e roda sozinho todo dia.',
       },
     ],
     bringTitle: 'Como eu trabalho',
@@ -161,7 +161,7 @@ const pt = {
           'PHP, Laravel, Vue 3, TypeScript, PostgreSQL, MySQL, Redis, Docker, Git, GitHub Actions, Linux',
       },
       { h: 'Testes', items: 'PHPUnit, Pest, Vitest' },
-      { h: 'IA', items: 'Claude Code, agentes e MCPs, GitHub Copilot, Ollama' },
+      { h: 'IA', items: 'Agentes, MCP, Claude Code, LLM via API, orquestração multiagente, RAG com pgvector, avaliação de LLMs, LLM como juiz, human-in-the-loop, prompt e context engineering, Python, GitHub Copilot, Ollama' },
       { h: 'Arquitetura', items: 'Multi-tenant, Clean Architecture, SOLID, DDD' },
     ],
     eduTitle: 'Formação',
@@ -266,7 +266,7 @@ const pt = {
       ],
       trustTitle: 'Por que confiar',
       trust:
-        'Há mais de três anos construo sistemas pro setor financeiro, onde erro custa dinheiro. Hoje trabalho numa plataforma que processa mais de 150 mil registros por dia, com integrações de WhatsApp, telefonia, e-mail e boleto. Já fiz, por exemplo, um sistema que transforma e-mails em demandas para a equipe com regras automáticas, e um discador que liga para o cliente direto do navegador.',
+        'Há mais de três anos construo sistemas pro setor financeiro, onde erro custa dinheiro. Hoje trabalho numa plataforma que processa mais de 200 mil registros por dia, com integrações de WhatsApp, telefonia, e-mail e boleto. Já fiz, por exemplo, um sistema que transforma e-mails em demandas para a equipe com regras automáticas, e um discador que liga para o cliente direto do navegador.',
       howTitle: 'Como funciona',
       how: [
         { k: 'A gente conversa.', d: 'Entendo o problema e como o trabalho é feito hoje.' },
@@ -333,7 +333,7 @@ const pt = {
     cta: 'Ir para o início',
   },
   footer: {
-    line: 'Desenvolvedor full-stack, Laravel e Vue.',
+    line: 'AI Engineer. Agentes de IA sobre backend Laravel.',
   },
 }
 

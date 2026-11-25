@@ -28,9 +28,9 @@ const en: Messages = {
     copied: 'Email copied',
   },
   home: {
-    kicker: 'Full-stack developer, Laravel and Vue',
-    title: 'I build web systems that companies use all day long.',
-    lede: 'Three years in production in the financial sector: collections, customer service, auditing. From the database to the screen, with code the next developer can actually read.',
+    kicker: 'AI Engineer · agents, MCP and Laravel',
+    title: 'I put AI agents to work in production.',
+    lede: 'On my own, I built a multi-agent system with one MCP server per domain, a model that reviews every message and human confirmation before any sensitive action. At work, I own backend on a financial platform.',
     facts: ['Native Portuguese, advanced English'],
     labels: {
       stack: 'stack',
@@ -43,12 +43,9 @@ const en: Messages = {
     ctaTalk: 'Get in touch',
     ctaTimeline: 'See experience',
     proof: [
+      { big: '1,100+', small: 'messages with over 200 contacts on my multi-agent system, with closed sales' },
+      { big: '200k+', small: 'records a day on the financial platform I work on today' },
       { big: '3+ years', small: 'in production, since April 2023' },
-      { big: '150k+', small: 'records a day on the platform I work on today' },
-      {
-        big: '4 integrations',
-        small: 'WhatsApp, telephony, email and boleto payments in production',
-      },
     ],
     projects: {
       title: 'Projects',
@@ -68,7 +65,7 @@ const en: Messages = {
         },
         {
           k: 'Reports that stopped hanging.',
-          d: 'I rewrote heavy queries with CTEs and removed N+1 with eager loading on a platform handling over 150,000 records a day.',
+          d: 'I rewrote heavy queries with CTEs and removed N+1 with eager loading on a platform handling over 200,000 records a day.',
         },
         {
           k: 'A critical hole closed before it became a problem.',
@@ -97,7 +94,7 @@ const en: Messages = {
         },
       ],
       close:
-        'AI does not make engineering decisions for me. It clears the repetitive part out of the way and leaves time for what matters.',
+        "I've used Claude Code since 2025, with agents, skills and MCP, from planning to review. I make the calls on architecture, security and what ships to production.",
     },
     timeline: {
       title: 'Experience.',
@@ -105,7 +102,7 @@ const en: Messages = {
         {
           years: '2024 to now',
           company: 'Soluct Soluções em Sistemas',
-          text: 'Full-stack (Laravel and Vue) on a multi-tenant financial operations platform: integrations, dashboards and workflows teams use all day.',
+          text: 'Backend in PHP, Laravel and PostgreSQL on a multi-tenant financial platform: queues, integrations and node-based visual workflows. Vue and TypeScript on the frontend.',
         },
         {
           years: '2023 to 2024',
@@ -128,7 +125,7 @@ const en: Messages = {
   about: {
     title: 'I started out fixing computers and installing internet.',
     intro:
-      "I'm Mateus. I've worked in web development since 2023, always on systems that handle someone's money: collections, customer service, auditing. I like this kind of software precisely because mistakes there cost something, and that forces you to do it right.",
+      "I'm Mateus, a software engineer. I put AI agents to work in production, on top of a solid backend foundation. Since 2023 I've worked on systems that handle someone's money: collections, customer service, auditing. Mistakes there cost something, and that forces you to do it right.",
     chapters: [
       {
         mark: 'Before',
@@ -143,12 +140,12 @@ const en: Messages = {
       {
         mark: '2024',
         title: 'Soluct',
-        text: 'I moved to Soluct by choice: I wanted a modern stack. At Soluct I work with Laravel, Vue and TypeScript on a multi-tenant financial operations platform, with integrations (WhatsApp, telephony, email, boleto payments), queues, reports and performance work.',
+        text: 'I moved to Soluct by choice: I wanted a modern stack. I own backend on a multi-tenant financial platform that processes more than 200,000 records a day: Laravel and PostgreSQL, queues and messaging, integrations with WhatsApp, telephony, boletos (Brazilian bank slips) and Microsoft Graph, and a node-based visual workflow engine.',
       },
       {
         mark: 'Now',
-        title: 'AI in the method',
-        text: 'AI is part of my method: Claude Code, agents and automated tests in the same flow. Outside work, I used that approach to build a process that creates websites for restaurants and shops.',
+        title: 'Agents in production',
+        text: 'On my own, I built a multi-agent system that runs a business end to end. It finds companies, opens the conversation on WhatsApp, figures out what the client needs, builds and publishes a custom demo site and takes the negotiation all the way to closing. Each agent has its own role, there is one MCP server per domain, a model reviews every message before it goes out, and a human confirms any sensitive action. It has handled more than 1,100 messages with over 200 contacts, has closed sales and runs by itself every day.',
       },
     ],
     bringTitle: 'How I work',
@@ -166,7 +163,7 @@ const en: Messages = {
           'PHP, Laravel, Vue 3, TypeScript, PostgreSQL, MySQL, Redis, Docker, Git, GitHub Actions, Linux',
       },
       { h: 'Testing', items: 'PHPUnit, Pest, Vitest' },
-      { h: 'AI', items: 'Claude Code, agents and MCPs, GitHub Copilot, Ollama' },
+      { h: 'AI', items: 'Agents, MCP, Claude Code, LLM APIs, multi-agent orchestration, RAG with pgvector, LLM evaluation, LLM as a judge, human-in-the-loop, prompt and context engineering, Python, GitHub Copilot, Ollama' },
       { h: 'Architecture', items: 'Multi-tenant, Clean Architecture, SOLID, DDD' },
     ],
     eduTitle: 'Education',
@@ -271,7 +268,7 @@ const en: Messages = {
       ],
       trustTitle: 'Why trust me',
       trust:
-        'For more than three years I have built systems for the financial sector, where mistakes cost money. Today I work on a platform that processes over 150,000 records a day, with WhatsApp, telephony, email and boleto payment integrations. For example, I built a system that turns emails into tickets for the team with automatic rules, and a dialer that calls customers straight from the browser.',
+        'For more than three years I have built systems for the financial sector, where mistakes cost money. Today I work on a platform that processes over 200,000 records a day, with WhatsApp, telephony, email and boleto payment integrations. For example, I built a system that turns emails into tickets for the team with automatic rules, and a dialer that calls customers straight from the browser.',
       howTitle: 'How it works',
       how: [
         { k: 'We talk.', d: 'I understand the problem and how the work gets done today.' },
@@ -342,7 +339,7 @@ const en: Messages = {
     cta: 'Go home',
   },
   footer: {
-    line: 'Full-stack developer, Laravel and Vue.',
+    line: 'AI Engineer. AI agents on a Laravel backend.',
   },
 }
 

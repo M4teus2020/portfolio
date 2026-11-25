@@ -2,6 +2,10 @@
 // Faixas de chips correndo em sentidos alternados. Padrão: as tecnologias de "Ferramentas" do Sobre.
 const props = defineProps<{ rows?: string[][] }>()
 const row1 = [
+  'AI Agents',
+  'MCP',
+  'RAG',
+  'Python',
   'PHP',
   'Laravel',
   'Vue 3',

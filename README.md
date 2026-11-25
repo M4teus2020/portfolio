@@ -1,6 +1,6 @@
 # felini.dev
 
-Portfólio de Mateus Felini, desenvolvedor full-stack (Laravel e Vue) em Ibiaçá, RS.
+Portfólio de Mateus Felini, AI Engineer em Ibiaçá, RS.
 
 ## Páginas
 
