@@ -1,8 +1,8 @@
 const pt = {
   meta: {
-    homeTitle: 'Mateus Felini · Desenvolvedor full-stack (Laravel e Vue)',
+    homeTitle: 'Mateus Felini · AI Engineer (agentes, MCP, Laravel)',
     homeDescription:
-      'Desenvolvedor full-stack (Laravel e Vue). Três anos construindo sistemas web para o setor financeiro: cobrança, atendimento e auditoria.',
+      'AI Engineer e engenheiro de software. Agentes de IA e MCP em produção, sobre backend Laravel numa plataforma financeira com 200 mil registros por dia.',
     aboutTitle: 'Sobre · Mateus Felini',
     servicesTitle: 'Serviços · Mateus Felini',
     servicesDescription:

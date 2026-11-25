@@ -2,9 +2,9 @@ import type { Messages } from './pt'
 
 const en: Messages = {
   meta: {
-    homeTitle: 'Mateus Felini · Full-stack developer (Laravel and Vue)',
+    homeTitle: 'Mateus Felini · AI Engineer (agents, MCP, Laravel)',
     homeDescription:
-      'Full-stack developer (Laravel and Vue). Three years building web systems for the financial sector: collections, customer service and auditing.',
+      'AI Engineer and software engineer. AI agents and MCP in production, on a Laravel backend for a financial platform handling 200k records a day.',
     aboutTitle: 'About · Mateus Felini',
     servicesTitle: 'Services · Mateus Felini',
     servicesDescription:
