@@ -21,7 +21,7 @@ const pages = {
     description:
       'Do balcão de uma loja de informática a sistemas para o setor financeiro: a trajetória de Mateus Felini, desenvolvedor full-stack (Laravel e Vue).',
     path: '/sobre',
-    image: '/og.png',
+    image: '/og.png?v=2',
   },
   servicos: services,
   // /sites é a página de venda e o destino do crédito nos rodapés dos clientes.
