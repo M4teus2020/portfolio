@@ -238,7 +238,7 @@ const pt = {
         pet: 'Exemplo de pet shop',
       },
       priceTitle: 'Preço',
-      price: 'Preço justo, combinado na conversa. Sem fidelidade longa.',
+      price: 'A partir de R$ 800 para criar, mais o plano mensal.',
     },
     systems: {
       kicker: 'Sistemas sob medida',

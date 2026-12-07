@@ -240,7 +240,7 @@ const en: Messages = {
         pet: 'Sample pet grooming shop',
       },
       priceTitle: 'Price',
-      price: 'A fair price, agreed in conversation. No long lock-in.',
+      price: 'From R$ 800 to build, plus the monthly plan.',
     },
     systems: {
       kicker: 'Custom systems',

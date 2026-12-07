@@ -43,9 +43,6 @@ const href = computed(() =>
       : 'Oi Mateus, vi a página de sites e quero a demonstração do meu negócio.',
   ),
 )
-const hrefSistema = wa(
-  'Oi Mateus, vi a página de sites e quero conversar sobre um sistema sob medida.',
-)
 const target = WHATSAPP ? '_blank' : undefined
 const ctaLabel = WHATSAPP ? 'Pedir minha demonstração' : 'Pedir minha demonstração por e-mail'
 
@@ -95,23 +92,73 @@ const passos = [
     d: 'Faço a página inicial com o seu logo e as suas fotos e te mando o link. Não custa nada.',
   },
   {
-    k: 'Você decide',
-    d: 'Gostou? Te passo o orçamento. Com a sua aprovação, faço o site completo e coloco no ar.',
+    k: 'Você aprova e eu ajusto',
+    d: 'Gostou? Te passo o orçamento. Você pede o que quiser mudar e eu faço o site completo.',
+  },
+  {
+    k: 'O site vai ao ar',
+    d: 'Publico no seu endereço .com.br. Depois, o plano mensal cuida de hospedagem, suporte e pequenas alterações.',
   },
 ]
 
+// Valores confirmados: trocar só aqui. Os planos viram cards; `itens` é a lista de cada um.
+const mensal = ['Hospedagem e https', 'Domínio .com.br renovado', 'Suporte por WhatsApp']
 const planos = [
   {
     k: 'Site de 1 página',
-    d: 'Uma página só, com o principal do seu negócio e o botão do WhatsApp.',
-    v: '297',
+    d: 'Para quem quer aparecer no Google e no WhatsApp com o essencial.',
+    de: '1.500',
+    v: '800',
+    mes: '60',
+    parcela: '139',
+    anual: '1.400',
+    itens: [
+      'Uma página com o principal do seu negócio',
+      'Botão do WhatsApp',
+      ...mensal,
+      'Pequenas alterações inclusas',
+    ],
+    destaque: false,
   },
   {
     k: 'Site completo',
-    d: 'Várias páginas, com espaço para serviços, cardápio, fotos e o que mais precisar mostrar.',
-    v: '697',
+    d: 'Para mostrar serviços, cardápio, fotos e tudo o que o cliente pergunta.',
+    de: '2.500',
+    v: '1.800',
+    mes: '90',
+    parcela: '259',
+    anual: '2.700',
+    itens: [
+      'Várias páginas, com tudo o que precisar mostrar',
+      ...mensal,
+      'Pequenas alterações inclusas',
+      'Ficha do Google em dia',
+    ],
+    destaque: true,
+  },
+  {
+    k: 'Sob medida',
+    d: 'Para quem precisa de mais do que um site.',
+    v: 'Sob consulta',
+    itens: [
+      'Loja virtual',
+      'Atendimento por WhatsApp com IA',
+      'Sistema sob medida para o seu negócio',
+    ],
+    destaque: false,
   },
 ]
+const adicional = {
+  k: 'Catálogo no WhatsApp',
+  d: 'Painel para cadastrar produtos. O pedido sai pelo WhatsApp.',
+  v: '600',
+  mes: '40',
+  parcela: '99',
+  anual: '1.000',
+}
+const planosPago = planos.filter((p) => p.parcela)
+const hrefPlano = (k: string) =>
+  wa(`Oi Mateus, vi a página de sites e quero saber mais sobre o plano ${k}.`)
 
 const duvidas = [
   {
@@ -124,7 +171,11 @@ const duvidas = [
   },
   {
     k: 'Tem mensalidade?',
-    d: 'Não. Você paga uma vez. O domínio .com.br do primeiro ano e a configuração já estão no preço.',
+    d: 'Tem. É R$ 60 por mês no site de 1 página e R$ 90 no completo. Cobre hospedagem, https, o domínio .com.br, suporte por WhatsApp e pequenas alterações, como trocar foto, texto, horário ou preço.',
+  },
+  {
+    k: 'E se eu cancelar?',
+    d: 'O contrato é de 12 meses. Depois disso você cancela quando quiser, com 30 dias de aviso. O domínio é seu, no seu nome.',
   },
   { k: 'O site fica no meu nome?', d: 'Sim. O endereço .com.br é registrado no seu nome.' },
   {
@@ -159,27 +210,17 @@ watch(front, (i) => {
 const CANON = 'https://felini.dev/sites'
 let prevCanon: string | null = null
 
-// Barra fixa do celular: só aparece quando nenhum botão grande está na tela.
-const dockOn = ref(false)
 const themeBtn = ref<HTMLButtonElement>()
-let io: IntersectionObserver | undefined
 onMounted(() => {
   const canon = document.querySelector('link[rel="canonical"]')
   prevCanon = canon?.getAttribute('href') ?? null
   canon?.setAttribute('href', CANON)
 
-  const seen = new Set<Element>()
-  io = new IntersectionObserver((es) => {
-    es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)))
-    dockOn.value = seen.size === 0
-  })
-  document.querySelectorAll('[data-cta]').forEach((el) => io!.observe(el))
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && modelos.length > 1)
     timer = setInterval(() => (front.value = (front.value + 1) % modelos.length), 4200)
 })
 onBeforeUnmount(() => {
   if (prevCanon) document.querySelector('link[rel="canonical"]')?.setAttribute('href', prevCanon)
-  io?.disconnect()
   stopAuto()
 })
 </script>
@@ -223,12 +264,15 @@ onBeforeUnmount(() => {
             Eu monto a página inicial do seu negócio com o seu logo e as suas fotos, sem custo. Se
             você gostar, a gente conversa sobre o site completo.
           </p>
-          <a class="btn btn-solid cta" :href="href" :target="target" rel="noopener" data-cta>
-            <svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-            </svg>
-            {{ ctaLabel }}
-          </a>
+          <div class="acts">
+            <a class="btn btn-solid cta" :href="href" :target="target" rel="noopener">
+              <svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+              </svg>
+              {{ ctaLabel }}
+            </a>
+            <a class="btn btn-line cta" href="#modelos">Ver modelos prontos</a>
+          </div>
           <p class="assure">Sem custo e sem compromisso. Respondo em até 1 dia.</p>
         </div>
 
@@ -293,23 +337,11 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <section class="sec" aria-labelledby="t-passos">
-      <div class="wrap">
-        <h2 id="t-passos" class="h2">Como funciona</h2>
-        <ol class="passos">
-          <li v-for="(p, i) in passos" :key="p.k">
-            <span class="n" aria-hidden="true">{{ i + 1 }}</span>
-            <h3>{{ p.k }}</h3>
-            <p>{{ p.d }}</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="sec" aria-labelledby="t-modelos">
+    <section id="modelos" class="sec" aria-labelledby="t-modelos">
       <div class="wrap">
         <div class="head">
-          <h2 id="t-modelos" class="h2">Alguns modelos que eu fiz</h2>
+          <p class="eyebrow">Modelos</p>
+          <h2 id="t-modelos" class="h2">Sites que eu já fiz</h2>
           <p class="lede">
             São negócios inventados, só para mostrar o trabalho. A sua demonstração sai com o seu
             negócio de verdade.
@@ -346,31 +378,101 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
+    <section class="sec" aria-labelledby="t-passos">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Como funciona</p>
+          <h2 id="t-passos" class="h2">Do primeiro oi até o site no ar</h2>
+        </div>
+        <ol class="passos">
+          <li v-for="(p, i) in passos" :key="p.k">
+            <span class="n" aria-hidden="true">{{ i + 1 }}</span>
+            <h3>{{ p.k }}</h3>
+            <p>{{ p.d }}</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section class="sec" aria-labelledby="t-preco">
       <div class="wrap preco">
         <div class="head">
+          <p class="eyebrow">Preços</p>
           <h2 id="t-preco" class="h2">Quanto custa</h2>
-          <p class="lede">Pagamento único. Sem mensalidade.</p>
+          <p class="lede">Um valor para criar. Um plano mensal para manter.</p>
         </div>
-        <div class="tabela">
-          <div v-for="p in planos" :key="p.k" class="plano">
-            <div>
-              <h3>{{ p.k }}</h3>
-              <p>{{ p.d }}</p>
+        <ul class="planos">
+          <li v-for="p in planos" :key="p.k" class="plano" :class="{ destaque: p.destaque }">
+            <span v-if="p.destaque" class="tag">Mais escolhido</span>
+            <h3>{{ p.k }}</h3>
+            <p class="para">{{ p.d }}</p>
+            <div class="preco-col">
+              <p v-if="p.de" class="sr">de R$ {{ p.de }} por R$ {{ p.v }}, mais R$ {{ p.mes }} por mês</p>
+              <s v-if="p.de" class="de" aria-hidden="true">R$ {{ p.de }}</s>
+              <span v-else class="de">Depende do que você precisa</span>
+              <p v-if="p.de" class="valor" aria-hidden="true"><small>R$</small>{{ p.v }}</p>
+              <p v-else class="valor consulta">{{ p.v }}</p>
+              <p v-if="p.mes" class="mes" aria-hidden="true">+ R$ {{ p.mes }} por mês</p>
+              <p v-else class="mes">Eu passo o valor depois de conversar</p>
+              <p v-if="p.parcela" class="par">ou 12 x R$ {{ p.parcela }} sem entrada</p>
+              <p v-else class="par" aria-hidden="true">&nbsp;</p>
             </div>
-            <p class="valor"><small>R$</small>{{ p.v }}</p>
-          </div>
-          <p class="inclui">
-            <span class="tag">Preço de lançamento</span>
-            Domínio .com.br do 1º ano e a configuração já estão no preço.
-          </p>
+            <ul class="itens">
+              <li v-for="i in p.itens" :key="i">{{ i }}</li>
+            </ul>
+            <a
+              class="btn"
+              :class="p.destaque ? 'btn-solid' : 'btn-line'"
+              :href="hrefPlano(p.k)"
+              :target="target"
+              rel="noopener"
+              >Falar sobre este plano</a
+            >
+          </li>
+        </ul>
+        <div class="formas">
+          <p class="eyebrow">Formas de pagamento</p>
+          <ul>
+            <li>
+              <h3>Criação e plano mensal</h3>
+              <p>Você paga a criação do site e, todo mês, o plano.</p>
+            </li>
+            <li>
+              <h3>Sem entrada, em 12 vezes</h3>
+              <p>
+                <template v-for="(p, i) in planosPago" :key="p.k"
+                  >{{ i ? ', ' : '' }}{{ p.k }}: 12 x R$ {{ p.parcela }}</template
+                >. Depois do 12º mês fica só o plano mensal.
+              </p>
+            </li>
+            <li>
+              <h3>Um ano à vista</h3>
+              <p>
+                <template v-for="(p, i) in planosPago" :key="p.k"
+                  >{{ i ? ', ' : '' }}{{ p.k }}: R$ {{ p.anual }}</template
+                >. Já inclui a criação e 12 meses de plano mensal, com 2 meses grátis.
+              </p>
+            </li>
+          </ul>
         </div>
-        <p class="sistema">
-          Precisa de um sistema sob medida?
-          <a class="link" :href="hrefSistema" :target="target" rel="noopener"
-            >Me chama que a gente vê.</a
+        <aside class="extra" :aria-label="adicional.k">
+          <div>
+            <p class="eyebrow">Adicional, entra em qualquer plano</p>
+            <h3>{{ adicional.k }}</h3>
+            <p>{{ adicional.d }}</p>
+            <p>
+              Nas outras formas: + 12 x R$ {{ adicional.parcela }} sem entrada, ou + R$
+              {{ adicional.anual }} no ano à vista.
+            </p>
+          </div>
+          <p class="extra-v">
+            <strong>+ R$ {{ adicional.v }}</strong>
+            <span>e + R$ {{ adicional.mes }} por mês</span>
+          </p>
+          <a class="btn btn-line" :href="hrefPlano(adicional.k)" :target="target" rel="noopener"
+            >Quero o catálogo</a
           >
-        </p>
+        </aside>
       </div>
     </section>
 
@@ -386,15 +488,18 @@ onBeforeUnmount(() => {
             loading="lazy"
           />
           <div>
-            <h2 class="h2">Quem faz o seu site</h2>
-            <p class="carta">
-              Sou o Mateus. Moro aqui na região e faço sites para o comércio local. Você fala direto
-              comigo, do primeiro oi até o site no ar.
-            </p>
+            <p class="eyebrow">Quem faz</p>
+            <h2 class="h2">Você fala direto comigo</h2>
           </div>
+          <p class="carta">
+            Sou o Mateus. Moro aqui na região e faço sites para o comércio local. Do primeiro oi até
+            o site no ar, quem atende é um só.
+          </p>
+          <a class="btn btn-line" :href="href" :target="target" rel="noopener">Chamar no WhatsApp</a>
         </div>
         <div>
-          <h2 class="h2">Dúvidas</h2>
+          <p class="eyebrow">Dúvidas</p>
+          <h2 class="h2">O que mais perguntam</h2>
           <div class="duvidas">
             <details v-for="(q, i) in duvidas" :key="q.k" :open="i === 0">
               <summary>
@@ -415,29 +520,34 @@ onBeforeUnmount(() => {
       <div class="wrap fecho-in">
         <h2 id="t-fecho" class="h2 big">Me manda o nome do seu negócio.</h2>
         <p class="lede">Eu monto a demonstração e você vê como fica. Sem compromisso.</p>
-        <a class="btn btn-solid cta" :href="href" :target="target" rel="noopener" data-cta>
-          <svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-          </svg>
-          {{ ctaLabel }}
-        </a>
+        <div class="acts">
+          <a class="btn btn-solid cta" :href="href" :target="target" rel="noopener">
+            <svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+            </svg>
+            {{ ctaLabel }}
+          </a>
+        </div>
         <p class="assure">Respondo em até 1 dia.</p>
         <p class="assina">Mateus Felini, sites para comércio local.</p>
       </div>
     </section>
 
-    <div class="dock" :class="{ on: dockOn }" :inert="!dockOn">
-      <a class="btn btn-solid cta" :href="href" :target="target" rel="noopener">
-        <svg class="wa" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-        </svg>
-        {{ ctaLabel }}
-      </a>
-    </div>
   </div>
 </template>
 
 <style scoped>
+.sales {
+  /* escala de espaçamento da página */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 4rem;
+  --s-8: 5rem;
+}
 .sr {
   position: absolute;
   width: 1px;
@@ -607,13 +717,19 @@ h1 {
   padding-inline: 1.5rem;
   font-size: 1.0625rem;
   border-radius: 10px;
+}
+.cta.btn-solid {
   box-shadow: 0 14px 30px -14px rgb(22 118 83 / 0.8);
 }
-.hero .cta {
-  margin-top: 1.25rem;
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
 }
-.hero .cta:hover,
-.fecho .cta:hover {
+.hero .acts {
+  margin-top: var(--s-5);
+}
+.cta:is(.btn-solid):hover {
   background: var(--on-deep);
   border-color: var(--on-deep);
   color: var(--deep);
@@ -637,8 +753,8 @@ h1 {
     margin-top: 1.25rem;
     font-size: 1.1875rem;
   }
-  .hero .cta {
-    margin-top: 1.75rem;
+  .hero .acts {
+    margin-top: var(--s-6);
   }
   .assure {
     margin-top: 0.875rem;
@@ -860,12 +976,20 @@ h1 {
   font-size: 0.875rem;
 }
 
-/* ─── Seções claras ─── */
+/* ─── Seções claras: um espaçamento, um cabeçalho (rótulo, título, frase) ─── */
 .sec {
   padding-block: clamp(3.5rem, 9vw, 6.5rem);
 }
 .sec + .sec {
   border-top: 1px solid var(--line);
+}
+.eyebrow {
+  margin: 0 0 var(--s-3);
+  color: var(--mato);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 .h2 {
   margin: 0;
@@ -876,7 +1000,7 @@ h1 {
   text-wrap: balance;
 }
 .lede {
-  margin: 0.875rem 0 0;
+  margin: var(--s-3) 0 0;
   max-width: 46ch;
   color: var(--muted);
   font-size: 1.0625rem;
@@ -884,43 +1008,31 @@ h1 {
 .head {
   margin-bottom: clamp(2rem, 5vw, 3rem);
 }
-@media (min-width: 900px) {
-  .head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 3rem;
-  }
-  .head .lede {
-    margin: 0;
-    max-width: 36ch;
-  }
-}
 
-/* Passos: uma linha liga os três números. */
+/* Passos: uma linha liga os números. */
 .passos {
   --dot: 3rem;
   position: relative;
   display: grid;
-  gap: 2rem;
+  gap: var(--s-6);
   list-style: none;
-  margin: clamp(2rem, 5vw, 3rem) 0 0;
+  margin: 0;
   padding: 0;
+}
+.passos li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--dot) minmax(0, 1fr);
+  column-gap: var(--s-4);
 }
 .passos li:not(:last-child)::before {
   content: '';
   position: absolute;
   left: calc(var(--dot) / 2 - 1px);
   top: var(--dot);
-  bottom: -2rem;
+  bottom: calc(var(--s-6) * -1);
   width: 2px;
   background: linear-gradient(var(--mato), var(--line));
-}
-.passos li {
-  position: relative;
-  display: grid;
-  grid-template-columns: var(--dot) minmax(0, 1fr);
-  column-gap: 1.25rem;
 }
 .n {
   grid-row: span 2;
@@ -940,38 +1052,39 @@ h1 {
 }
 .passos h3 {
   margin: 0.55rem 0 0;
-  font-size: 1.375rem;
+  font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
 .passos p {
-  margin: 0.375rem 0 0;
+  margin: var(--s-2) 0 0;
   color: var(--muted);
   max-width: 36ch;
 }
 @media (min-width: 900px) {
   .passos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+  .passos li {
+    grid-template-columns: 1fr;
   }
   .passos li:not(:last-child)::before {
     left: var(--dot);
-    right: -3rem;
+    right: calc(var(--s-6) * -1);
     top: calc(var(--dot) / 2 - 1px);
     bottom: auto;
     width: auto;
     height: 2px;
     background: linear-gradient(90deg, var(--mato), var(--line));
   }
-  .passos li {
-    grid-template-columns: 1fr;
-  }
   .n {
     grid-row: auto;
-    margin-bottom: 1.25rem;
+    margin-bottom: var(--s-4);
   }
 }
+
 
 /* Modelos. Celular: fileira de celulares que rola de lado. Tablet pra cima: janelas, os dois
    preferidos grandes e os outros em grade menor. */
@@ -1161,122 +1274,240 @@ h1 {
   }
 }
 
-/* Preço: uma tabela, não cartões. */
-.tabela {
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: var(--card);
-  box-shadow: 0 30px 60px -44px rgb(16 23 19 / 0.4);
-  padding: 0.5rem clamp(1.25rem, 3vw, 2.25rem);
+/* ─── Preço: 3 cards da mesma altura, o do meio marcado por selo que flutua sobre a borda ─── */
+.preco {
+  display: grid;
+  gap: var(--s-4);
+}
+.planos {
+  list-style: none;
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-4);
+}
+@media (min-width: 900px) {
+  .planos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .plano {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem 2rem;
-  padding-block: 1.5rem;
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+}
+.plano.destaque {
+  border-color: var(--mato);
+  box-shadow:
+    0 0 0 1px var(--mato),
+    0 30px 60px -44px rgb(16 23 19 / 0.45);
+}
+.tag {
+  position: absolute;
+  top: 0;
+  left: var(--s-5);
+  transform: translateY(-50%);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--mato);
+  color: var(--paper);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 .plano h3 {
   margin: 0;
-  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  font-size: 1.375rem;
   font-weight: 800;
   letter-spacing: -0.025em;
 }
-.plano p {
-  margin: 0.375rem 0 0;
+.plano .para {
+  margin: var(--s-1) 0 0;
+  min-height: 3em;
   color: var(--muted);
-  max-width: 42ch;
   font-size: 0.9375rem;
 }
-.plano .valor {
+.preco-col {
+  display: grid;
+  gap: 0.25rem;
+  margin-block: var(--s-4);
+  padding-block: var(--s-4);
+  border-block: 1px solid var(--line);
+}
+.preco-col p {
   margin: 0;
+}
+.de {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.valor {
   display: flex;
   align-items: flex-start;
   gap: 0.2rem;
-  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-size: 3rem;
   font-weight: 900;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   line-height: 1;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
+}
+.valor.consulta {
+  font-size: 2.125rem;
+  line-height: 1.41;
 }
 .valor small {
+  margin-top: 0.3em;
   font-size: 0.34em;
   font-weight: 700;
   letter-spacing: 0;
-  margin-top: 0.3em;
   color: var(--mato);
 }
-.inclui {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.875rem;
-  margin: 0;
-  padding-block: 1.25rem;
+.mes {
+  color: var(--muted);
   font-size: 0.9375rem;
-  color: var(--muted);
-}
-.tag {
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: var(--mato-soft);
-  color: var(--mato);
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-.sistema {
-  margin: 1.5rem 0 0;
-  color: var(--muted);
-}
-.sistema .link {
-  color: var(--ink);
   font-weight: 600;
-  text-decoration-color: var(--mato);
+}
+.par {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* Formas de pagamento: 3 colunas discretas entre os cards e o catálogo. */
+.formas ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-4);
+}
+.formas li {
+  padding-top: var(--s-3);
+  border-top: 2px solid var(--line);
+}
+.formas h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.formas p:not(.eyebrow) {
+  margin: var(--s-1) 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
 @media (min-width: 900px) {
-  .preco {
-    display: grid;
-    grid-template-columns: 18rem minmax(0, 1fr);
-    column-gap: 4rem;
+  .formas ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-5);
   }
-  .preco .head {
-    display: block;
-    grid-row: span 2;
-  }
-  .preco .head .lede {
-    margin-top: 0.875rem;
+}
+.itens {
+  list-style: none;
+  margin: 0 0 var(--s-5);
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+  font-size: 0.9375rem;
+}
+.itens li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.itens li::before {
+  content: '';
+  position: absolute;
+  left: 0.125rem;
+  top: 0.35em;
+  width: 0.4rem;
+  height: 0.7rem;
+  border: solid var(--mato);
+  border-width: 0 2px 2px 0;
+  transform: rotate(40deg);
+}
+.plano .btn {
+  margin-top: auto;
+  justify-content: center;
+}
+
+/* Faixa do catálogo: mesma borda e raio dos cards, num bloco só. */
+.extra {
+  display: grid;
+  gap: var(--s-4);
+  align-items: center;
+  padding: var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper-2);
+}
+.extra h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.extra p {
+  margin: var(--s-1) 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.extra .eyebrow {
+  margin: 0 0 var(--s-1);
+}
+.extra-v {
+  display: grid;
+  gap: 0.125rem;
+}
+.extra-v strong {
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.extra-v span {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.extra .btn {
+  justify-content: center;
+}
+@media (min-width: 900px) {
+  .extra {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--s-6);
   }
 }
 
-/* Quem faz + dúvidas: lado a lado no desktop, sem coluna vazia. */
+/* Quem faz + dúvidas: lado a lado no desktop. */
 .duo {
   display: grid;
-  gap: 4rem;
+  gap: var(--s-7);
 }
 @media (min-width: 900px) {
   .duo {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 5rem;
+    gap: var(--s-8);
     align-items: start;
   }
 }
 .quem {
   display: grid;
-  gap: 1.5rem;
-  align-content: start;
+  gap: var(--s-4);
+  justify-items: start;
 }
 .quem img {
   width: 9rem;
   aspect-ratio: 1;
   object-fit: cover;
   object-position: 50% 30%;
-  border-radius: 22px;
+  border-radius: 20px;
   box-shadow: 0 30px 60px -36px rgb(16 23 19 / 0.55);
 }
 .carta {
-  margin: 1rem 0 0;
+  margin: 0;
   font-family: var(--serif);
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   line-height: 1.45;
@@ -1286,9 +1517,6 @@ h1 {
   .quem img {
     width: 13rem;
   }
-}
-.duvidas {
-  margin-top: 1.75rem;
 }
 .duvidas details {
   border-bottom: 1px solid var(--line);
@@ -1300,7 +1528,7 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--s-4);
   min-height: 3.5rem;
   padding-block: 0.875rem;
   font-weight: 700;
@@ -1326,7 +1554,7 @@ h1 {
   transform: rotate(45deg);
 }
 .duvidas details p {
-  margin: 0 0 1.25rem;
+  margin: 0 0 var(--s-4);
   max-width: 58ch;
   color: var(--muted);
 }
@@ -1335,7 +1563,7 @@ h1 {
 .fecho {
   position: relative;
   overflow: clip;
-  padding-block: clamp(4rem, 10vw, 7rem) 2rem;
+  padding-block: clamp(4rem, 10vw, 7rem) var(--s-5);
 }
 .fecho-art {
   position: absolute;
@@ -1357,12 +1585,12 @@ h1 {
 .fecho .lede {
   color: color-mix(in srgb, var(--on-deep) 75%, var(--deep));
 }
-.fecho .cta {
-  margin-top: 2rem;
+.fecho .acts {
+  margin-top: var(--s-6);
 }
 .assina {
   margin: clamp(3rem, 8vw, 5rem) 0 0;
-  padding-top: 1.25rem;
+  padding-top: var(--s-4);
   border-top: 1px solid var(--line);
   font-size: 0.875rem;
   color: var(--muted);
@@ -1377,37 +1605,9 @@ h1 {
   }
 }
 
-/* Barra fixa do celular: some quando há um botão grande na tela; o fecho deixa espaço pra ela. */
-.dock {
-  position: fixed;
-  inset: auto 0 0 0;
-  z-index: 30;
-  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
-  background: color-mix(in srgb, var(--paper) 86%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border-top: 1px solid var(--line);
-  transform: translateY(110%);
-  transition: transform 0.45s var(--ease);
-}
-.dock.on {
-  transform: none;
-}
-.dock .cta {
-  width: 100%;
-}
 @media (max-width: 759px) {
-  .hero .cta,
-  .fecho .cta {
+  .acts .btn {
     width: 100%;
-  }
-  .fecho {
-    padding-bottom: 6rem;
-  }
-}
-@media (min-width: 760px) {
-  .dock {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
