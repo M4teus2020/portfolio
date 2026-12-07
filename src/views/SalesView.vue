@@ -110,8 +110,6 @@ const planos = [
     de: '1.500',
     v: '800',
     mes: '60',
-    parcela: '139',
-    anual: '1.400',
     itens: [
       'Uma página com o principal do seu negócio',
       'Botão do WhatsApp',
@@ -126,8 +124,6 @@ const planos = [
     de: '2.500',
     v: '1.800',
     mes: '90',
-    parcela: '259',
-    anual: '2.700',
     itens: [
       'Várias páginas, com tudo o que precisar mostrar',
       ...mensal,
@@ -153,10 +149,7 @@ const adicional = {
   d: 'Painel para cadastrar produtos. O pedido sai pelo WhatsApp.',
   v: '600',
   mes: '40',
-  parcela: '99',
-  anual: '1.000',
 }
-const planosPago = planos.filter((p) => p.parcela)
 const hrefPlano = (k: string) =>
   wa(`Oi Mateus, vi a página de sites e quero saber mais sobre o plano ${k}.`)
 
@@ -407,15 +400,15 @@ onBeforeUnmount(() => {
             <h3>{{ p.k }}</h3>
             <p class="para">{{ p.d }}</p>
             <div class="preco-col">
-              <p v-if="p.de" class="sr">de R$ {{ p.de }} por R$ {{ p.v }}, mais R$ {{ p.mes }} por mês</p>
+              <p v-if="p.de" class="sr">
+                de R$ {{ p.de }} por R$ {{ p.v }}, mais R$ {{ p.mes }} por mês
+              </p>
               <s v-if="p.de" class="de" aria-hidden="true">R$ {{ p.de }}</s>
               <span v-else class="de">Depende do que você precisa</span>
               <p v-if="p.de" class="valor" aria-hidden="true"><small>R$</small>{{ p.v }}</p>
               <p v-else class="valor consulta">{{ p.v }}</p>
               <p v-if="p.mes" class="mes" aria-hidden="true">+ R$ {{ p.mes }} por mês</p>
               <p v-else class="mes">Eu passo o valor depois de conversar</p>
-              <p v-if="p.parcela" class="par">ou 12 x R$ {{ p.parcela }} sem entrada</p>
-              <p v-else class="par" aria-hidden="true">&nbsp;</p>
             </div>
             <ul class="itens">
               <li v-for="i in p.itens" :key="i">{{ i }}</li>
@@ -430,40 +423,11 @@ onBeforeUnmount(() => {
             >
           </li>
         </ul>
-        <div class="formas">
-          <p class="eyebrow">Formas de pagamento</p>
-          <ul>
-            <li>
-              <h3>Criação e plano mensal</h3>
-              <p>Você paga a criação do site e, todo mês, o plano.</p>
-            </li>
-            <li>
-              <h3>Sem entrada, em 12 vezes</h3>
-              <p>
-                <template v-for="(p, i) in planosPago" :key="p.k"
-                  >{{ i ? ', ' : '' }}{{ p.k }}: 12 x R$ {{ p.parcela }}</template
-                >. Depois do 12º mês fica só o plano mensal.
-              </p>
-            </li>
-            <li>
-              <h3>Um ano à vista</h3>
-              <p>
-                <template v-for="(p, i) in planosPago" :key="p.k"
-                  >{{ i ? ', ' : '' }}{{ p.k }}: R$ {{ p.anual }}</template
-                >. Já inclui a criação e 12 meses de plano mensal, com 2 meses grátis.
-              </p>
-            </li>
-          </ul>
-        </div>
         <aside class="extra" :aria-label="adicional.k">
           <div>
             <p class="eyebrow">Adicional, entra em qualquer plano</p>
             <h3>{{ adicional.k }}</h3>
             <p>{{ adicional.d }}</p>
-            <p>
-              Nas outras formas: + 12 x R$ {{ adicional.parcela }} sem entrada, ou + R$
-              {{ adicional.anual }} no ano à vista.
-            </p>
           </div>
           <p class="extra-v">
             <strong>+ R$ {{ adicional.v }}</strong>
@@ -495,7 +459,9 @@ onBeforeUnmount(() => {
             Sou o Mateus. Moro aqui na região e faço sites para o comércio local. Do primeiro oi até
             o site no ar, quem atende é um só.
           </p>
-          <a class="btn btn-line" :href="href" :target="target" rel="noopener">Chamar no WhatsApp</a>
+          <a class="btn btn-line" :href="href" :target="target" rel="noopener"
+            >Chamar no WhatsApp</a
+          >
         </div>
         <div>
           <p class="eyebrow">Dúvidas</p>
@@ -532,7 +498,6 @@ onBeforeUnmount(() => {
         <p class="assina">Mateus Felini, sites para comércio local.</p>
       </div>
     </section>
-
   </div>
 </template>
 
@@ -1085,7 +1050,6 @@ h1 {
   }
 }
 
-
 /* Modelos. Celular: fileira de celulares que rola de lado. Tablet pra cima: janelas, os dois
    preferidos grandes e os outros em grade menor. */
 .modelos {
@@ -1370,40 +1334,7 @@ h1 {
   font-size: 0.9375rem;
   font-weight: 600;
 }
-.par {
-  color: var(--muted);
-  font-size: 0.8125rem;
-}
 
-/* Formas de pagamento: 3 colunas discretas entre os cards e o catálogo. */
-.formas ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--s-4);
-}
-.formas li {
-  padding-top: var(--s-3);
-  border-top: 2px solid var(--line);
-}
-.formas h3 {
-  margin: 0;
-  font-size: 1.0625rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.formas p:not(.eyebrow) {
-  margin: var(--s-1) 0 0;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-@media (min-width: 900px) {
-  .formas ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s-5);
-  }
-}
 .itens {
   list-style: none;
   margin: 0 0 var(--s-5);
