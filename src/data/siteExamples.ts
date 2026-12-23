@@ -1,7 +1,18 @@
 // Sites mostrados no /sites. Cliente só entra com autorização do dono.
 // Exemplos são negócios fictícios feitos para mostrar o trabalho (sem cidade).
 // Vazio: a seção "Feitos por mim" fica escondida.
-export type Niche = 'restaurante' | 'salao' | 'oficina' | 'servicos' | 'clinica' | 'agropecuaria' | 'pet'
+export type Niche =
+  | 'pizzaria'
+  | 'confeitaria'
+  | 'restaurante'
+  | 'lancheria'
+  | 'eletrica'
+  | 'salao'
+  | 'oficina'
+  | 'servicos'
+  | 'clinica'
+  | 'agropecuaria'
+  | 'pet'
 
 export interface SiteExample {
   name: string
@@ -20,23 +31,74 @@ export interface SiteExample {
 
 const todos: SiteExample[] = [
   {
+    name: 'Forti Pizzaria',
+    city: 'Sananduva e Lagoa Vermelha',
+    niche: 'pizzaria',
+    url: 'https://fortipizzaria.com.br/',
+    image: '/exemplos/forti.webp',
+    imageMobile: '/exemplos/forti-mobile.webp',
+    pitch: 'O cliente escolhe a cidade, vê o cardápio e dali mesmo pede ou reserva mesa.',
+  },
+  {
+    name: 'Nicake',
+    city: 'Erechim',
+    niche: 'confeitaria',
+    url: 'https://nicake.com.br/',
+    image: '/exemplos/nicake.webp',
+    imageMobile: '/exemplos/nicake-mobile.webp',
+    pitch: 'O cliente escolhe o doce e a data, e a encomenda sai escrita no WhatsApp da loja.',
+  },
+  {
+    name: 'Cidade Alta Restaurante',
+    city: 'Sananduva',
+    niche: 'restaurante',
+    url: 'https://cidadealtarestaurante.com.br/',
+    image: '/exemplos/cidade-alta.webp',
+    imageMobile: '/exemplos/cidade-alta-mobile.webp',
+    pitch: 'O cliente toca no dia da semana, vê o que tem e pede a marmita pelo WhatsApp.',
+  },
+  {
+    name: 'Illuminnar',
+    city: 'Ibiaçá',
+    niche: 'eletrica',
+    url: 'https://illuminnar.com.br/',
+    image: '/exemplos/illuminnar.webp',
+    imageMobile: '/exemplos/illuminnar-mobile.webp',
+    pitch: 'O cliente marca o que precisa e o pedido de orçamento sai pronto no WhatsApp.',
+  },
+  {
+    name: 'Drive Obelisco',
+    hidden: true, // Cliente real no ar; falta o Mateus decidir se entra (2026-12-23)
+    city: 'Lagoa Vermelha',
+    niche: 'lancheria',
+    url: 'https://driveobelisco.com.br/',
+    image: '/exemplos/drive-obelisco.webp',
+    imageMobile: '/exemplos/drive-obelisco-mobile.webp',
+    pitch: 'O cliente vê o cardápio com os preços e faz o pedido pelo WhatsApp.',
+  },
+  {
     name: 'Sacode Banho e Tosa',
+    hidden: true, // 2026-12-23: vitrine só com clientes reais
     niche: 'pet',
     exemplo: true,
     url: 'https://sacode-exemplo.mateus-felini.workers.dev/',
     image: '/exemplos/sacode.webp',
     imageMobile: '/exemplos/sacode-mobile.webp',
     pitch: 'O dono escolhe porte, serviço e dia, e o banho do pet sai marcado no WhatsApp.',
-  },  {
+  },
+  {
     name: 'Tosta Lancheria',
-    niche: 'restaurante',
+    hidden: true, // 2026-12-23: vitrine só com clientes reais
+    niche: 'lancheria',
     exemplo: true,
     url: 'https://tosta-exemplo.mateus-felini.workers.dev/',
     image: '/exemplos/tosta.webp',
     imageMobile: '/exemplos/tosta-mobile.webp',
     pitch: 'O cliente escolhe o lanche, o jeito e a hora, e o pedido sai escrito no WhatsApp.',
-  },  {
+  },
+  {
     name: 'Pietra Odontologia',
+    hidden: true, // 2026-12-23: vitrine só com clientes reais
     niche: 'clinica',
     exemplo: true,
     url: 'https://pietra-exemplo.mateus-felini.workers.dev/',
@@ -46,6 +108,7 @@ const todos: SiteExample[] = [
   },
   {
     name: 'Alba Cabelo e Cor',
+    hidden: true, // 2026-12-23: vitrine só com clientes reais
     niche: 'salao',
     exemplo: true,
     url: 'https://alba-exemplo.mateus-felini.workers.dev/',
@@ -55,6 +118,7 @@ const todos: SiteExample[] = [
   },
   {
     name: 'Cerne Contabilidade',
+    hidden: true, // 2026-12-23: vitrine só com clientes reais
     niche: 'servicos',
     exemplo: true,
     url: 'https://cerne-exemplo.mateus-felini.workers.dev/',
@@ -62,12 +126,10 @@ const todos: SiteExample[] = [
     imageMobile: '/exemplos/cerne-mobile.webp',
     pitch: 'O empresário vê os planos e fala direto com o contador pelo WhatsApp.',
   },
-
-
   {
     name: 'Lancheria Faísca',
     hidden: true, // Mateus 2026-11-09: fora da vitrine (catálogo novo)
-    niche: 'restaurante',
+    niche: 'lancheria',
     exemplo: true,
     url: 'https://faisca-exemplo.mateus-felini.workers.dev/',
     image: '/exemplos/faisca.webp',
@@ -86,6 +148,7 @@ const todos: SiteExample[] = [
   },
   {
     name: 'Torque Pneus & Mecânica',
+    hidden: true, // 2026-12-23: vitrine só com clientes reais
     niche: 'oficina',
     exemplo: true,
     url: 'https://torque-exemplo.mateus-felini.workers.dev/',

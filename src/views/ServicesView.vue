@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useT } from '@/i18n/useT'
 import { useMeta } from '@/composables/useMeta'
 import { CONTACT, WHATSAPP } from '@/config/site'
-import { siteExamples } from '@/data/siteExamples'
+import { siteExamples, type SiteExample } from '@/data/siteExamples'
 import ContourField from '@/components/ContourField.vue'
 
 const t = useT()
@@ -18,9 +18,14 @@ function contactHref(message: string) {
 const contactLabel = computed(() => (WHATSAPP ? s.value.whatsapp : s.value.whatsappFallback))
 const contactTarget = WHATSAPP ? '_blank' : undefined
 
-// Exemplo (negócio fictício) não conta como cliente para o lede.
-const temCliente = siteExamples.some((e) => !e.exemplo)
+// A nota de negócio inventado só aparece se houver exemplo fictício na vitrine.
 const temExemplo = siteExamples.some((e) => e.exemplo)
+const legenda = (e: SiteExample) => {
+  const ramo = e.niche && s.value.sites.niches[e.niche]
+  return e.exemplo && ramo
+    ? `${s.value.sites.examplePrefix} ${ramo.toLowerCase()}`
+    : [ramo, e.city].filter(Boolean).join(' · ')
+}
 
 useMeta(() => ({
   title: t.value.meta.servicesTitle,
@@ -55,8 +60,8 @@ useMeta(() => ({
     <header class="wrap sec-head">
       <p class="kicker">{{ s.sites.kicker }}</p>
       <h2 id="sites-title" class="sec-title">{{ s.sites.title }}</h2>
-      <!-- Com o 1º cliente no ar, o lede fala com quem veio do rodapé dele. -->
-      <p class="sec-lede">{{ temCliente ? s.sites.ledeFromClient : s.sites.lede }}</p>
+      <!-- O rodapé dos clientes leva a /sites (SalesView), então aqui vale o lede geral. -->
+      <p class="sec-lede">{{ s.sites.lede }}</p>
       <div class="cta-row">
         <a
           class="btn btn-solid big"
@@ -96,12 +101,12 @@ useMeta(() => ({
       <h3 class="band-title">{{ s.sites.examplesTitle }}</h3>
       <div>
         <p v-if="temExemplo" class="ex-note">{{ s.sites.examplesNote }}</p>
-        <ul class="examples">
+        <ul class="examples" :class="{ pares: siteExamples.length === 4 }">
           <li v-for="ex in siteExamples" :key="ex.url">
             <a :href="ex.url" target="_blank" rel="noreferrer" class="ex">
               <img v-if="ex.image" :src="ex.image" :alt="ex.name" loading="lazy" />
               <span class="ex-name">{{ ex.name }}</span>
-              <span class="ex-city">{{ ex.niche ? s.sites.niches[ex.niche] : ex.city }}</span>
+              <span class="ex-city">{{ legenda(ex) }}</span>
             </a>
           </li>
         </ul>
@@ -424,6 +429,13 @@ useMeta(() => ({
   display: grid;
   gap: 1.25rem;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+/* 4 sites: 2 por 2, para não sobrar um sozinho na segunda linha */
+@media (min-width: 640px) {
+  .examples.pares {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .ex {
   display: grid;

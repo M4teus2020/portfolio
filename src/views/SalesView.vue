@@ -46,21 +46,39 @@ const href = computed(() =>
 const target = WHATSAPP ? '_blank' : undefined
 const ctaLabel = WHATSAPP ? 'Pedir minha demonstração' : 'Pedir minha demonstração por e-mail'
 
-// Sacode e Tosta em destaque (pedido do Mateus, 2026-11-09); exemplo novo entra no fim.
-const ordem = ['Sacode', 'Tosta', 'Pietra', 'Alba', 'Cerne', 'Torque']
+// Clientes reais primeiro (pedido do Mateus, 2026-12-23); site novo entra no fim.
+const ordem = [
+  'Forti',
+  'Nicake',
+  'Cidade Alta',
+  'Illuminnar',
+  'Drive',
+  'Sacode',
+  'Tosta',
+  'Pietra',
+  'Alba',
+  'Cerne',
+  'Torque',
+]
 const rank = (n: string) => {
   const i = ordem.findIndex((o) => n.includes(o))
   return i < 0 ? ordem.length : i
 }
 const modelos = [...siteExamples].sort((a, b) => rank(a.name) - rank(b.name))
+// Até 4 sites, a grade fica 2 x 2 com todos do mesmo tamanho.
+const pares = modelos.length <= 4
 
 // Nome curto pros botões do baralho ("Torque Pneus & Mecânica" vira "Torque").
 const curto = (n: string) =>
   n
     .replace(/^(Lancheria|Agropecuária) /, '')
-    .replace(/ (Barbearia|Pneus.*|Contabilidade|Odontologia)$/, '')
+    .replace(/ (Barbearia|Pneus.*|Contabilidade|Odontologia|Pizzaria|Restaurante)$/, '')
 const ramo: Record<Niche, string> = {
-  restaurante: 'Lancheria',
+  pizzaria: 'Pizzaria',
+  confeitaria: 'Confeitaria',
+  restaurante: 'Restaurante',
+  lancheria: 'Lancheria',
+  eletrica: 'Elétrica',
   salao: 'Barbearia',
   oficina: 'Oficina',
   servicos: 'Contabilidade',
@@ -172,8 +190,8 @@ const duvidas = [
   },
   { k: 'O site fica no meu nome?', d: 'Sim. O endereço .com.br é registrado no seu nome.' },
   {
-    k: 'Esses modelos são de clientes?',
-    d: 'Não. São negócios inventados que eu fiz para mostrar o trabalho. A sua demonstração é feita com o seu negócio: o seu logo, as suas fotos.',
+    k: 'Esses sites são de clientes?',
+    d: 'São. São negócios aqui da região, com o site no ar. A sua demonstração é feita com o seu negócio: o seu logo, as suas fotos.',
   },
 ]
 
@@ -264,7 +282,7 @@ onBeforeUnmount(() => {
               </svg>
               {{ ctaLabel }}
             </a>
-            <a class="btn btn-line cta" href="#modelos">Ver modelos prontos</a>
+            <a class="btn btn-line cta" href="#modelos">Ver sites no ar</a>
           </div>
           <p class="assure">Sem custo e sem compromisso. Respondo em até 1 dia.</p>
         </div>
@@ -282,13 +300,13 @@ onBeforeUnmount(() => {
               rel="noopener"
               :tabindex="depth(i) === 0 ? 0 : -1"
               :aria-hidden="depth(i) !== 0"
-              :aria-label="`Abrir o site de exemplo ${m.name} em outra aba`"
+              :aria-label="`Abrir o site ${m.name} em outra aba`"
             >
               <!-- shortcut: exemplo sem imageMobile usa o print de desktop cortado; capture o celular ao incluir um novo. -->
               <img
                 v-if="m.imageMobile || m.image"
                 :src="m.imageMobile || m.image"
-                :alt="`Página inicial do site de exemplo ${m.name} no celular`"
+                :alt="`Página inicial do site ${m.name} no celular`"
                 width="540"
                 height="1200"
                 :loading="i < 3 ? 'eager' : 'lazy'"
@@ -299,7 +317,7 @@ onBeforeUnmount(() => {
               </span>
             </a>
           </div>
-          <div ref="pickerEl" class="picker" role="group" aria-label="Escolher site de exemplo">
+          <div ref="pickerEl" class="picker" role="group" aria-label="Escolher site">
             <button
               v-for="(m, i) in modelos"
               :key="m.name"
@@ -333,15 +351,15 @@ onBeforeUnmount(() => {
     <section id="modelos" class="sec" aria-labelledby="t-modelos">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">Modelos</p>
+          <p class="eyebrow">Clientes</p>
           <h2 id="t-modelos" class="h2">Sites que eu já fiz</h2>
           <p class="lede">
-            São negócios inventados, só para mostrar o trabalho. A sua demonstração sai com o seu
-            negócio de verdade.
+            São negócios de verdade, aqui da região, com o site no ar. A sua demonstração sai com o
+            seu logo e as suas fotos.
           </p>
         </div>
-        <ul class="modelos">
-          <li v-for="(m, i) in modelos" :key="m.name" :class="{ big: i < 2 }">
+        <ul class="modelos" :class="{ pares }">
+          <li v-for="(m, i) in modelos" :key="m.name" :class="{ big: pares || i < 2 }">
             <a :href="m.url" target="_blank" rel="noopener" class="modelo">
               <span class="frame">
                 <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -358,7 +376,9 @@ onBeforeUnmount(() => {
               </span>
               <span class="meta">
                 <span class="m-name">{{ m.name }}</span>
-                <span v-if="m.niche" class="m-ramo">{{ ramo[m.niche] }}</span>
+                <span v-if="m.niche" class="m-ramo"
+                  >{{ ramo[m.niche] }}<template v-if="m.city"> · {{ m.city }}</template></span
+                >
               </span>
               <span v-if="m.pitch" class="m-pitch">{{ m.pitch }}</span>
               <span class="m-open">Abrir o site<span class="sr"> (abre em outra aba)</span></span>
@@ -1088,6 +1108,9 @@ h1 {
   .modelos .big {
     grid-column: span 2;
   }
+  .modelos.pares .big {
+    grid-column: span 1;
+  }
   .arraste {
     display: none;
   }
@@ -1100,7 +1123,8 @@ h1 {
   .modelos li {
     grid-column: span 3;
   }
-  .modelos .big {
+  .modelos .big,
+  .modelos.pares .big {
     grid-column: span 6;
   }
 }
