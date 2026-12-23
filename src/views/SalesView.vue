@@ -119,15 +119,13 @@ const passos = [
   },
 ]
 
-// Valores confirmados: trocar só aqui. Os planos viram cards; `itens` é a lista de cada um.
+// Sem valores na página (pedido do Mateus, 2026-12-23): o preço sai na conversa.
+// Os planos viram cards; `itens` é a lista de cada um.
 const mensal = ['Hospedagem e https', 'Domínio .com.br renovado', 'Suporte por WhatsApp']
 const planos = [
   {
     k: 'Site de 1 página',
     d: 'Para quem quer aparecer no Google e no WhatsApp com o essencial.',
-    de: '1.500',
-    v: '800',
-    mes: '60',
     itens: [
       'Uma página com o principal do seu negócio',
       'Botão do WhatsApp',
@@ -139,9 +137,6 @@ const planos = [
   {
     k: 'Site completo',
     d: 'Para mostrar serviços, cardápio, fotos e tudo o que o cliente pergunta.',
-    de: '2.500',
-    v: '1.800',
-    mes: '90',
     itens: [
       'Várias páginas, com tudo o que precisar mostrar',
       ...mensal,
@@ -153,7 +148,6 @@ const planos = [
   {
     k: 'Sob medida',
     d: 'Para quem precisa de mais do que um site.',
-    v: 'Sob consulta',
     itens: [
       'Loja virtual',
       'Atendimento por WhatsApp com IA',
@@ -164,9 +158,7 @@ const planos = [
 ]
 const adicional = {
   k: 'Catálogo no WhatsApp',
-  d: 'Painel para cadastrar produtos. O pedido sai pelo WhatsApp.',
-  v: '600',
-  mes: '40',
+  d: 'Painel para cadastrar produtos. O pedido sai pelo WhatsApp. Soma no valor e na mensalidade.',
 }
 const hrefPlano = (k: string) =>
   wa(`Oi Mateus, vi a página de sites e quero saber mais sobre o plano ${k}.`)
@@ -182,7 +174,7 @@ const duvidas = [
   },
   {
     k: 'Tem mensalidade?',
-    d: 'Tem. É R$ 60 por mês no site de 1 página e R$ 90 no completo. Cobre hospedagem, https, o domínio .com.br, suporte por WhatsApp e pequenas alterações, como trocar foto, texto, horário ou preço.',
+    d: 'Tem. Cobre hospedagem, https, o domínio .com.br, suporte por WhatsApp e pequenas alterações, como trocar foto, texto, horário ou preço. O valor depende da opção e eu te passo antes de fechar.',
   },
   {
     k: 'E se eu cancelar?',
@@ -407,29 +399,21 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <section class="sec" aria-labelledby="t-preco">
-      <div class="wrap preco">
+    <section class="sec" aria-labelledby="t-opcoes">
+      <div class="wrap opcoes">
         <div class="head">
-          <p class="eyebrow">Preços</p>
-          <h2 id="t-preco" class="h2">Quanto custa</h2>
-          <p class="lede">Um valor para criar. Um plano mensal para manter.</p>
+          <p class="eyebrow">Opções</p>
+          <h2 id="t-opcoes" class="h2">Um site do tamanho do seu negócio</h2>
+          <p class="lede">
+            Todo site tem um valor para criar e um plano mensal para manter. Me conta o que o seu
+            negócio precisa e eu te passo os valores na conversa.
+          </p>
         </div>
         <ul class="planos">
           <li v-for="p in planos" :key="p.k" class="plano" :class="{ destaque: p.destaque }">
             <span v-if="p.destaque" class="tag">Mais escolhido</span>
             <h3>{{ p.k }}</h3>
             <p class="para">{{ p.d }}</p>
-            <div class="preco-col">
-              <p v-if="p.de" class="sr">
-                de R$ {{ p.de }} por R$ {{ p.v }}, mais R$ {{ p.mes }} por mês
-              </p>
-              <s v-if="p.de" class="de" aria-hidden="true">R$ {{ p.de }}</s>
-              <span v-else class="de">Depende do que você precisa</span>
-              <p v-if="p.de" class="valor" aria-hidden="true"><small>R$</small>{{ p.v }}</p>
-              <p v-else class="valor consulta">{{ p.v }}</p>
-              <p v-if="p.mes" class="mes" aria-hidden="true">+ R$ {{ p.mes }} por mês</p>
-              <p v-else class="mes">Eu passo o valor depois de conversar</p>
-            </div>
             <ul class="itens">
               <li v-for="i in p.itens" :key="i">{{ i }}</li>
             </ul>
@@ -449,10 +433,6 @@ onBeforeUnmount(() => {
             <h3>{{ adicional.k }}</h3>
             <p>{{ adicional.d }}</p>
           </div>
-          <p class="extra-v">
-            <strong>+ R$ {{ adicional.v }}</strong>
-            <span>e + R$ {{ adicional.mes }} por mês</span>
-          </p>
           <a class="btn btn-line" :href="hrefPlano(adicional.k)" :target="target" rel="noopener"
             >Quero o catálogo</a
           >
@@ -1263,8 +1243,8 @@ h1 {
   }
 }
 
-/* ─── Preço: 3 cards da mesma altura, o do meio marcado por selo que flutua sobre a borda ─── */
-.preco {
+/* ─── Opções: 3 cards da mesma altura, o do meio marcado por selo que flutua sobre a borda ─── */
+.opcoes {
   display: grid;
   gap: var(--s-4);
 }
@@ -1316,54 +1296,22 @@ h1 {
 }
 .plano .para {
   margin: var(--s-1) 0 0;
-  min-height: 3em;
   color: var(--muted);
   font-size: 0.9375rem;
+  line-height: 1.5;
 }
-.preco-col {
-  display: grid;
-  gap: 0.25rem;
-  margin-block: var(--s-4);
-  padding-block: var(--s-4);
-  border-block: 1px solid var(--line);
-}
-.preco-col p {
-  margin: 0;
-}
-.de {
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-.valor {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.2rem;
-  font-size: 3rem;
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-.valor.consulta {
-  font-size: 2.125rem;
-  line-height: 1.41;
-}
-.valor small {
-  margin-top: 0.3em;
-  font-size: 0.34em;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--mato);
-}
-.mes {
-  color: var(--muted);
-  font-size: 0.9375rem;
-  font-weight: 600;
+/* Lado a lado, a linha que abre a lista fica na mesma altura nos três cards. */
+@media (min-width: 900px) {
+  .plano .para {
+    min-height: 3em;
+  }
 }
 
 .itens {
   list-style: none;
-  margin: 0 0 var(--s-5);
-  padding: 0;
+  margin: var(--s-4) 0 var(--s-5);
+  padding: var(--s-4) 0 0;
+  border-top: 1px solid var(--line);
   display: grid;
   gap: var(--s-2);
   font-size: 0.9375rem;
@@ -1412,27 +1360,12 @@ h1 {
 .extra .eyebrow {
   margin: 0 0 var(--s-1);
 }
-.extra-v {
-  display: grid;
-  gap: 0.125rem;
-}
-.extra-v strong {
-  font-size: 1.75rem;
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-.extra-v span {
-  color: var(--muted);
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
 .extra .btn {
   justify-content: center;
 }
 @media (min-width: 900px) {
   .extra {
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--s-6);
   }
 }
