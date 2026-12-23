@@ -245,7 +245,7 @@ const en: Messages = {
         pet: 'Pet grooming shop',
       },
       priceTitle: 'Price',
-      price: 'From R$ 800 to build, plus the monthly plan.',
+      price: 'One price to build it, plus a monthly plan to keep it running. I give you both when we talk.',
     },
     systems: {
       kicker: 'Custom systems',

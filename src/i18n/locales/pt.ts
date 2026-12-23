@@ -243,7 +243,7 @@ const pt = {
         pet: 'Pet shop',
       },
       priceTitle: 'Preço',
-      price: 'A partir de R$ 800 para criar, mais o plano mensal.',
+      price: 'Um valor para criar e um plano mensal para manter. Eu te passo os dois na conversa.',
     },
     systems: {
       kicker: 'Sistemas sob medida',
