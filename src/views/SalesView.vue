@@ -1564,6 +1564,25 @@ h1 {
   .acts .btn {
     width: 100%;
   }
+  /* A câmera fica numa faixa acima do print, para não cobrir o logo do cliente. */
+  .win,
+  .frame {
+    padding-top: 20px;
+  }
+  .win::after,
+  .frame::after {
+    top: 5px;
+    height: 10px;
+    background: #2a332e;
+  }
+  .win img,
+  .frame img {
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+  }
+  .modelo:hover .frame img {
+    transform: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .win {
