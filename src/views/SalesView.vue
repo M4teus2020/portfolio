@@ -793,6 +793,7 @@ h1 {
   bottom: 0;
   width: 54%;
   display: block;
+  padding-top: 20px;
   border-radius: 28px;
   overflow: hidden;
   background: #0b100d;
@@ -811,17 +812,17 @@ h1 {
   animation: deal 1s var(--ease) backwards;
   animation-delay: calc(0.25s + (3 - var(--k)) * 0.1s);
 }
-/* Câmera do celular. */
+/* A câmera fica numa faixa acima do print, para não cobrir o logo do cliente. */
 .win::after {
   content: '';
   position: absolute;
-  top: 7px;
+  top: 5px;
   left: 50%;
   width: 26%;
-  height: 14px;
+  height: 10px;
   margin-left: -13%;
   border-radius: 999px;
-  background: #0b100d;
+  background: #2a332e;
   z-index: 2;
 }
 .win.back {
@@ -854,7 +855,7 @@ h1 {
   aspect-ratio: 412 / 915;
   object-fit: cover;
   object-position: top;
-  border-radius: 22px;
+  border-radius: 6px 6px 22px 22px;
 }
 @media (min-width: 960px) {
   .stage {
@@ -1564,18 +1565,15 @@ h1 {
   .acts .btn {
     width: 100%;
   }
-  /* A câmera fica numa faixa acima do print, para não cobrir o logo do cliente. */
-  .win,
+  /* Mesma faixa da câmera do .win. */
   .frame {
     padding-top: 20px;
   }
-  .win::after,
   .frame::after {
     top: 5px;
     height: 10px;
     background: #2a332e;
   }
-  .win img,
   .frame img {
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
